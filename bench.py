@@ -40,14 +40,24 @@ def parse(lines, clock):
         if row["first_event"] is None:
             row["first_event"] = stamp
         if event.get("usage") is not None:
+            if not isinstance(event["usage"], dict):
+                raise ValueError("invalid usage")
             count = event["usage"].get("completion_tokens")
-            if type(count) is int and count >= 0:
+            if count is not None and (type(count) is not int or count < 0):
+                raise ValueError("invalid token count")
+            if count is not None:
                 row["tokens"] = count
         if not event["choices"]:
             continue
-        delta = event["choices"][0].get("delta") or {}
-        text = delta.get("content") or ""
-        reasoning = delta.get("reasoning_content") or ""
+        if len(event["choices"]) != 1 or not isinstance(event["choices"][0], dict):
+            raise ValueError("expected one choice")
+        delta = event["choices"][0].get("delta", {})
+        if not isinstance(delta, dict):
+            raise ValueError("invalid delta")
+        text = delta.get("content")
+        reasoning = delta.get("reasoning_content")
+        text = "" if text is None else text
+        reasoning = "" if reasoning is None else reasoning
         if not isinstance(text, str) or not isinstance(reasoning, str):
             raise ValueError("invalid delta")
         if (text or reasoning) and row["first_token"] is None:

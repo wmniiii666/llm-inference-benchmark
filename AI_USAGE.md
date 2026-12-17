@@ -17,3 +17,7 @@
 1. 运行 test_different_clocks_and_multiline_event，核对四个时间点。
 2. 从逐条记录中筛选 first_text 非空值，每档应得到 80 条。升序取第 40 条核对 P50。
 3. 将错误夹具单独交给 measure，确认 503 和提前结束会进入失败分母。
+
+## 补充测试记录
+
+单候选解析器遇到空候选对象、多个候选、错误类型的 delta、负 Token 数或数字型正文时拒绝该响应。用量独立分片仍允许空 choices。
