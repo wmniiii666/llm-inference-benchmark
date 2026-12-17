@@ -1,0 +1,19 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        persist-credentials: false
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - run: python -m unittest -v
+    - run: python bench.py --count 5 --workers 2
+    - run: docker build -t lab:ci .
+    - run: docker run --rm --read-only lab:ci --count 5 --workers 2
