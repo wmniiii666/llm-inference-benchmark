@@ -4,6 +4,8 @@
 
 [实验记录](results/) · [测试与 AI 协作](AI_USAGE.md) · [术语](GLOSSARY.md) · [CI](.github/workflows/ci.yml)
 
+![各档实验指标对比，详细样本与口径见下表](results/comparison.png)
+
 ## 数据流
 
 ```mermaid
